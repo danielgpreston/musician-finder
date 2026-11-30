@@ -21,10 +21,10 @@ class ProfileTestCase(APITestCase):
         self.user = User.objects.create_user("tester", "test@example.com", "testpass123")
         token = Token.objects.create(user=self.user)
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
-        self.guitar = Instrument.objects.create(name="Guitar")
-        self.drums = Instrument.objects.create(name="Drums")
-        self.rock = Genre.objects.create(name="Rock")
-        self.jazz = Genre.objects.create(name="Jazz")
+        self.guitar = Instrument.objects.get_or_create(name="Guitar")
+        self.drums = Instrument.objects.get_or_create(name="Drums")
+        self.rock = Genre.objects.get_or_create(name="Rock")
+        self.jazz = Genre.objects.get_or_create(name="Jazz")
 
 
 class MyProfileTests(ProfileTestCase):
@@ -160,8 +160,8 @@ class OptionsTests(ProfileTestCase):
 
 class ProfileFlowTests(APITestCase):
     def test_register_build_profile_view_and_logout(self):
-        Instrument.objects.create(name="Bass")
-        Genre.objects.create(name="Funk")
+        Instrument.objects.get_or_create(name="Bass")
+        Genre.objects.get_or_create(name="Funk")
 
         reg = self.client.post(
             "/api/auth/register/",
