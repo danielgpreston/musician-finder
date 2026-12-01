@@ -1,0 +1,64 @@
+.discover-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 100px;
+}
+
+.discover-header {
+  margin-bottom: 28px;
+}
+
+.discover-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.discover-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.discover-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.discover-message {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.discover-error {
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .discover-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discover-page {
+    padding: 24px 16px 100px;
+  }
+}
