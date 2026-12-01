@@ -87,12 +87,12 @@ function Register() {
           <h2>Create an account</h2>
           <p>Join a community of musicians.</p>
 
-          <label htmlFor="name">Display name</label>
+          <label htmlFor="name">Username</label>
           <input
             id="name"
             name="name"
             type="text"
-            placeholder="Your name"
+            placeholder="Your username"
             value={formData.name}
             onChange={handleChange}
             autoComplete="nickname"
