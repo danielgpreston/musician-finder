@@ -115,7 +115,10 @@ function EditProfile() {
       experience_level: formData.experience_level,
       instruments: formData.instruments,
       genres: formData.genres,
-      looking_for: formData.looking_for
+      looking_for: formData.looking_for,
+      instagram: formData.instagram,
+      youtube: formData.youtube,
+      website: formData.website
     };
 
     try {
@@ -258,6 +261,47 @@ function EditProfile() {
             onChange={(values) => handleMultiSelect("looking_for", values)}
             placeholder="Search for collaborators..."
           />
+
+          <div className="edit-profile-section">
+            <h2>Social Links</h2>
+            <p>Optionally showcase your music and projects.</p>
+
+            <div className="edit-profile-field">
+              <label htmlFor="instagram">Instagram</label>
+              <input
+                id="instagram"
+                name="instagram"
+                type="url"
+                value={formData.instagram || ""}
+                onChange={handleChange}
+                placeholder="https://instagram.com/..."
+              />
+            </div>
+
+            <div className="edit-profile-field">
+              <label htmlFor="youtube">YouTube</label>
+              <input
+                id="youtube"
+                name="youtube"
+                type="url"
+                value={formData.youtube || ""}
+                onChange={handleChange}
+                placeholder="https://youtube.com/..."
+              />
+            </div>
+
+            <div className="edit-profile-field">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="url"
+                value={formData.website || ""}
+                onChange={handleChange}
+                placeholder="https://..."
+              />
+            </div>
+          </div>
 
           {saveError && (
             <p className="edit-profile-error" role="alert">
