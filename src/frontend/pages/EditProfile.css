@@ -118,3 +118,25 @@
   font-size: 14px;
   margin: 0;
 }
+
+.edit-profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.edit-profile-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.edit-profile-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: -8px 0 4px;
+}
