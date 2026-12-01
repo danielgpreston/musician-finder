@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import MultiSelect from "../components/MultiSelect";
 import "./EditProfile.css";
 
 function EditProfile() {
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const initialSetup = location.state?.initialSetup === true;
   const [formData, setFormData] = useState(null);
   const [options, setOptions] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -145,7 +146,11 @@ function EditProfile() {
         throw new Error("Failed to save profile. Please check your inputs.");
       }
 
-      navigate("/profile/me");
+      if (initialSetup) {
+        navigate("/home", { replace: true });
+      } else {
+        navigate("/profile/me");
+      }
 
     } catch (err) {
       setSaveError(err.message);
