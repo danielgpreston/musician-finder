@@ -7,6 +7,14 @@ import Register from "./pages/Register";
 import AppLayout from "./components/MainLayout";
 import EditProfile from "./pages/EditProfile";
 
+function AdminRoute({ children }) {
+  const token = sessionStorage.getItem("authToken");
+  const isAdmin = sessionStorage.getItem("isAdmin") === "true";
+
+  return token && isAdmin
+    ? children
+    : <Navigate to="/discover" replace />;
+}
 function App() {
   return (
     <>
@@ -20,14 +28,13 @@ function App() {
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/profile/:id" element={<Profile />} />
           <Route
-            path="/admin"
-            element={
-              sessionStorage.getItem("authToken") &&
-              sessionStorage.getItem("isAdmin") === "true"
-                ? <Admin />
-                : <Navigate to="/discover" replace />
-            }
-          />
+              path="/admin"
+              element={
+                <AdminRoute>
+                  <Admin />
+                </AdminRoute>
+              }
+            />
         </Route>
 
       </Routes>
