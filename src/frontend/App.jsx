@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Admin from "./pages/Admin";
-import Home from "./pages/Home";
 import Discover from "./pages/Discover";
 import Profile from "./pages/Profile";
 import Login from "./pages/Login";
@@ -17,7 +16,6 @@ function App() {
         <Route path="/register" element={<Register />} />
 
         <Route element={<AppLayout />}>
-          <Route path="/home" element={<Home />} />
           <Route path="/discover" element={<Discover />} />
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/profile/:id" element={<Profile />} />
@@ -27,7 +25,7 @@ function App() {
               sessionStorage.getItem("authToken") &&
               sessionStorage.getItem("isAdmin") === "true"
                 ? <Admin />
-                : <Navigate to="/home" replace />
+                : <Navigate to="/discover" replace />
             }
           />
         </Route>

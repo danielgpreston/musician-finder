@@ -36,7 +36,7 @@ function Login() {
       }
       sessionStorage.setItem("authToken", data.token);
       sessionStorage.setItem("isAdmin", String(data.is_staff === true));
-      navigate("/home");
+      navigate("/discover", { replace: true });
 
     } catch (error) {
       setError("Unable to connect to the server.");
