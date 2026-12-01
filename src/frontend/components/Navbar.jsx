@@ -1,9 +1,8 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { House, Compass, UserRound, LogOut, ShieldCheck } from "lucide-react";
+import { Compass, UserRound, LogOut, ShieldCheck } from "lucide-react";
 import "./Navbar.css";
 
 const navItems = [
-  { path: "/home", label: "Home", icon: House },
   { path: "/discover", label: "Discover", icon: Compass },
   { path: "/profile/me", label: "Profile", icon: UserRound },
   { path: "/admin", label: "Admin", icon: ShieldCheck },

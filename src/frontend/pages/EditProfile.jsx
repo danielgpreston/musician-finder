@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate} from "react-router-dom";
 import MultiSelect from "../components/MultiSelect";
 import "./EditProfile.css";
 
 function EditProfile() {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState(null);
   const [options, setOptions] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -103,7 +102,7 @@ function EditProfile() {
 
     if (!token) {
       setSaving(false);
-      navigate("/login", { replace: true });
+      navigate("/login", {replace: true});
       return;
     }
 
@@ -133,7 +132,7 @@ function EditProfile() {
 
       if (response.status === 401) {
         sessionStorage.removeItem("authToken");
-        navigate("/login", { replace: true });
+        navigate("/login", {replace: true});
         return;
       }
 
@@ -145,7 +144,7 @@ function EditProfile() {
         throw new Error("Failed to save profile. Please check your inputs.");
       }
 
-      navigate("/profile/me");
+      navigate("/profile/me", {replace: true});
 
     } catch (err) {
       setSaveError(err.message);

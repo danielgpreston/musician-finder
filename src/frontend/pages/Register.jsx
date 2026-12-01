@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Music2 } from "lucide-react";
 import "./Auth.css";
 
 function Register() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -57,13 +58,14 @@ function Register() {
       if (!response.ok) {
         throw new Error(data.error || "Registration failed.");
       }
-      setSuccess("Account successfully created.");
-      setFormData({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
+
+      sessionStorage.setItem("authToken", data.token);
+      sessionStorage.setItem("isAdmin", "false");
+      navigate("/profile/edit", {
+        replace: true,
+        state: { initialSetup: true }
       });
+
     } catch (err) {
       setError(err.message);
     } finally {
