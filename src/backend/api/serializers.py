@@ -23,3 +23,10 @@ class ProfileSerializer(serializers.ModelSerializer):
             "instagram", "youtube", "website", "is_active",
         ]
         read_only_fields = ["id", "username"]
+
+class AdminProfileSerializer(ProfileSerializer):
+    user_id = serializers.IntegerField(read_only=True)
+    email = serializers.EmailField(source="user.email", read_only=True)
+
+    class Meta(ProfileSerializer.Meta):
+        fields = ProfileSerializer.Meta.fields + ["user_id", "email"]

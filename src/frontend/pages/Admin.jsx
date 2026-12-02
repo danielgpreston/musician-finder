@@ -1,31 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ShieldCheck, Search, Users } from "lucide-react";
 import "./Admin.css";
 
 function Admin() {
     const [search, setSearch] = useState("");
 
-    // example users
-    const [users, setUsers] = useState([
-        {
-            id: 1,
-            username: "GuitarPlayer",
-            email: "guitar@band.com",
-            active: true
-        },
-        {
-            id: 2,
-            username: "Drummer",
-            email: "drummer@band.com",
-            active: true
-        },
-        {
-            id: 3,
-            username: "BassPlayer",
-            email: "bass@band.com",
-            active: false
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [busyUser, setBusyUser] = useState(null);
+    const token = sessionStorage.getItem("authToken");
+
+    useEffect(() => {
+    async function fetchUsers() {
+        try {
+            const response = await fetch("/api/admin/profiles/", {
+                headers: {
+                    Authorization: `Token ${token}`
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to retrieve users.");
+            }
+
+            const data = await response.json();
+            setUsers(data);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
         }
-    ]);
+    }
+
+    fetchUsers();
+}, [token]);
 
     const filteredUsers = users.filter((user) =>
         user.username.toLowerCase().includes(search.toLowerCase()) ||
@@ -33,17 +42,76 @@ function Admin() {
     );
 
 
-    const activeUsers = users.filter((user) => user.active).length;
+    const activeUsers = users.filter((user) => user.is_active).length;
 
-    function toggleUserStatus(id) {
+    async function toggleUserStatus(id) {
+    setError("");
+    setBusyUser(id);
+
+    try {
+        const response = await fetch(
+            `/api/admin/profiles/${id}/toggle/`,
+            {
+                method: "PATCH",
+                headers: {
+                    Authorization: `Token ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to update profile status.");
+        }
+
+        const data = await response.json();
+
         setUsers((previousUsers) =>
             previousUsers.map((user) =>
-                user.id === id
-                    ? { ...user, active: !user.active }
+                user.user_id === id
+                    ? { ...user, is_active: data.is_active }
                     : user
             )
         );
+    } catch (err) {
+        setError(err.message);
+    } finally {
+        setBusyUser(null);
     }
+}
+
+    async function deleteUser(id) {
+    if (!window.confirm("Are you sure you want to delete this user?")) {
+        return;
+    }
+
+    setError("");
+    setBusyUser(id);
+
+    try {
+        const response = await fetch(
+            `/api/admin/users/${id}/`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Token ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(data.error || "Failed to delete user.");
+        }
+
+        setUsers((previousUsers) =>
+            previousUsers.filter((user) => user.user_id !== id)
+        );
+    } catch (err) {
+        setError(err.message);
+    } finally {
+        setBusyUser(null);
+    }
+}
 
     return (
         <div className="admin-page">
@@ -55,6 +123,10 @@ function Admin() {
                     <p>Manage users and musician profiles</p>
                 </div>
             </div>
+
+            {error && (
+                <p className="admin-error" role="alert">{error}</p>
+            )}
 
             <div className="admin-stats">
 
@@ -94,7 +166,11 @@ function Admin() {
 
                 <div className="admin-user-list">
 
-                    {filteredUsers.length === 0 && (
+                    {loading && (
+                        <p>Loading users...</p>
+                    )}
+
+                    {!loading && !error && filteredUsers.length === 0 && (
                         <p>No users found.</p>
                     )}
 
@@ -107,26 +183,38 @@ function Admin() {
 
                                 <span
                                     className={
-                                        user.active
+                                        user.is_active
                                             ? "admin-status-active"
                                             : "admin-status-inactive"
                                     }
                                 >
-                                    {user.active ? "Active" : "Inactive"}
+                                    {user.is_active ? "Active" : "Inactive"}
                                 </span>
                             </div>
 
-                            <button
-                                type="button"
-                                className={
-                                    user.active
-                                        ? "admin-deactivate-button"
-                                        : "admin-activate-button"
-                                }
-                                onClick={() => toggleUserStatus(user.id)}
-                            >
-                                {user.active ? "Deactivate" : "Activate"}
-                            </button>
+                            <div className="admin-user-actions">
+                                <button
+                                    type="button"
+                                    className={
+                                        user.is_active
+                                            ? "admin-deactivate-button"
+                                            : "admin-activate-button"
+                                    }
+                                    disabled={busyUser !== null}
+                                    onClick={() => toggleUserStatus(user.user_id)}
+                                >
+                                    {user.is_active ? "Deactivate" : "Activate"}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="admin-delete-button"
+                                    disabled={busyUser !== null}
+                                    onClick={() => deleteUser(user.user_id)}
+                                >
+                                    Delete
+                                </button>
+                            </div>
 
                         </div>
                     ))}

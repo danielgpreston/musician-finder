@@ -164,3 +164,31 @@
         flex-wrap: wrap;
     }
 }
+
+.admin-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-delete-button {
+    background-color: transparent;
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.admin-delete-button:hover {
+    background-color: #b91c1c;
+    color: white;
+}
+
+.admin-user-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
