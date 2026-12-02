@@ -22,7 +22,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "experience_level", "instruments", "genres", "looking_for",
             "instagram", "youtube", "website", "is_active",
         ]
-        read_only_fields = ["id", "username", "is_active"]
+        read_only_fields = ["id", "username"]
 
 class AdminProfileSerializer(ProfileSerializer):
     user_id = serializers.IntegerField(read_only=True)
